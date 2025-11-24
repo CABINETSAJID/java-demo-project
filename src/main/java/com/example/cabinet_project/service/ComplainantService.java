@@ -21,6 +21,22 @@ public class ComplainantService {
     }
 
     public String updateComplainant(int id, Complainant complainant){
-        return "";
+        Complainant complainant1 = complainantRepository.findById(id).orElse(null);
+
+        complainant1.setName(complainant.getName());
+        complainant1.setAge(complainant.getAge());
+        complainant1.setPhone(complainant.getPhone());
+
+        complainantRepository.save(complainant1);
+
+        return "Updated Successfully";
+    }
+
+    public String deleteComplainant(int id){
+        Complainant complainant = complainantRepository.findById(id).orElse(null);
+
+        complainantRepository.delete(complainant);
+
+        return "Deleted Successfully";
     }
 }

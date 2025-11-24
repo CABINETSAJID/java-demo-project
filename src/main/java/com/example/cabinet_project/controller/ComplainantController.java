@@ -3,10 +3,7 @@ package com.example.cabinet_project.controller;
 import com.example.cabinet_project.model.Complainant;
 import com.example.cabinet_project.service.ComplainantService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class ComplainantController {
@@ -24,7 +21,13 @@ public class ComplainantController {
         return complainantService.createComplainant(complainant);
     }
 
-    public String updateComplainant(int id, @RequestBody Complainant complainant){
+    @PutMapping("/updateComplainant/{id}")
+    public String updateComplainant(@PathVariable("id") int id, @RequestBody Complainant complainant){
         return complainantService.updateComplainant(id, complainant);
+    }
+
+    @DeleteMapping("/deleteComplainant/{id}")
+    public String deleteComplainant(@PathVariable("id") int id){
+        return complainantService.deleteComplainant(id);
     }
 }
